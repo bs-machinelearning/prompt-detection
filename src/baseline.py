@@ -8,7 +8,9 @@ from sklearn.pipeline import Pipeline, make_pipeline
 
 def train_baseline(texts: list[str], labels: list[int]) -> Pipeline:
     """Fit the baseline on labeled training examples."""
-    model = make_pipeline(TfidfVectorizer(), LogisticRegression())
+    model = make_pipeline(
+        TfidfVectorizer(), LogisticRegression(solver="lbfgs", random_state=42)
+    )
     return model.fit(texts, labels)
 
 
